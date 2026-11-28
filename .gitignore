@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+crash.log
+
+# Docker / local
+.env
+*.log
+.DS_Store
+
+# Node (sample app alternative / tooling)
+node_modules/
+
+# AWS / secrets - never commit these
+*.pem
+*.key
+credentials
+.aws/
