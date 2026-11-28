@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and edit.
+project_name       = "fargate-demo"
+environment        = "dev"
+aws_region         = "us-east-1"
+availability_zones = ["us-east-1a", "us-east-1b"]
+enable_nat_gateway = false
+desired_count      = 1
+alarm_email        = ""
