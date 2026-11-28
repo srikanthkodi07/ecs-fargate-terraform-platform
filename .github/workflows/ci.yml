@@ -18,14 +18,17 @@ jobs:
         run: |
           pip install -r app/requirements.txt pytest
           python -m pytest app/test_app.py -v
+      - name: Skip ECR push - no AWS secrets configured
+        if: "github.ref == 'refs/heads/main' && secrets.AWS_ROLE_TO_ASSUME == ''"
+        run: echo "Skipping ECR push - AWS secrets not set."
       - name: Configure AWS credentials (OIDC)
-        if: github.ref == 'refs/heads/main'
+        if: "github.ref == 'refs/heads/main' && secrets.AWS_ROLE_TO_ASSUME != ''"
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ secrets.AWS_REGION }}
       - name: Build and push image to ECR
-        if: github.ref == 'refs/heads/main'
+        if: "github.ref == 'refs/heads/main' && secrets.AWS_ROLE_TO_ASSUME != ''"
         run: |
           aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}
           docker build -t ${{ secrets.ECR_REPOSITORY }}:latest ./app
